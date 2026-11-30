@@ -1,8 +1,8 @@
 /**
  * @file Renderer.h
  * @author LinhengXilan
- * @version 0.0.0.8
- * @date 2026-11-24
+ * @version 0.0.0.9
+ * @date 2026-11-30
  */
 
 #ifndef RENDERER_H
@@ -11,7 +11,7 @@
 #include <Types.h>
 #include <Windows.h>
 
-using Microsoft::WRL::ComPtr;
+namespace ms = Microsoft::WRL;
 
 class Renderer
 {
@@ -34,16 +34,16 @@ public:
 private:
 	static constexpr uint8 FRAME_COUNT = 3;
 
-	ComPtr<IDXGIFactory7> mFactory;
-	ComPtr<IDXGIAdapter4> mAdapter;
-	ComPtr<ID3D12Device9> mDevice;
-	ComPtr<ID3D12CommandQueue> mQueue;
-	ComPtr<IDXGISwapChain3> mSwapChain;
-	ComPtr<ID3D12DescriptorHeap> mRtvHeap;
-	ComPtr<ID3D12Resource2> mRenderTargets[FRAME_COUNT];
-	ComPtr<ID3D12CommandAllocator> mAllocators[FRAME_COUNT];
-	ComPtr<ID3D12GraphicsCommandList6> mLists[FRAME_COUNT];
-	ComPtr<ID3D12Fence1> mFence;
+	ms::ComPtr<IDXGIFactory7> mFactory;
+	ms::ComPtr<IDXGIAdapter4> mAdapter;
+	ms::ComPtr<ID3D12Device9> mDevice;
+	ms::ComPtr<ID3D12CommandQueue> mQueue;
+	ms::ComPtr<IDXGISwapChain3> mSwapChain;
+	ms::ComPtr<ID3D12DescriptorHeap> mRtvHeap;
+	ms::ComPtr<ID3D12Resource2> mRenderTargets[FRAME_COUNT];
+	ms::ComPtr<ID3D12CommandAllocator> mAllocators[FRAME_COUNT];
+	ms::ComPtr<ID3D12GraphicsCommandList6> mLists[FRAME_COUNT];
+	ms::ComPtr<ID3D12Fence1> mFence;
 	uint64 mFenceValue{};
 	uint64 mFenceValues[FRAME_COUNT]{};
 	HANDLE mFenceEvent{ nullptr };

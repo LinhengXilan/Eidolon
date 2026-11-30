@@ -1,14 +1,12 @@
 /**
  * @file WinMain.cpp
  * @author LinhengXilan
- * @version 0.0.0.8
- * @date 2026-11-24
+ * @version 0.0.0.9
+ * @date 2026-11-30
  */
 
 #include <Pch.h>
 #include <Renderer.h>
-
-using Microsoft::WRL::ComPtr;
 
 static uint32 gPendingWidth = 0;
 static uint32 gPendingHeight = 0;

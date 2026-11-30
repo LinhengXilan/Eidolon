@@ -1,8 +1,8 @@
 /**
  * @file Renderer.cpp
  * @author LinhengXilan
- * @version 0.0.0.8
- * @date 2026-11-24
+ * @version 0.0.0.9
+ * @date 2026-11-30
  */
 
 #include <Pch.h>
@@ -20,7 +20,7 @@ void Renderer::Initialize(HWND hwnd)
 	// 启用调试层
 #ifdef EIDOLON_DEBUG
 	{
-		ComPtr<ID3D12Debug6> debug;
+		ms::ComPtr<ID3D12Debug6> debug;
 		if (SUCCEEDED(D3D12GetDebugInterface(IID_PPV_ARGS(&debug))))
 		{
 			debug->EnableDebugLayer();
@@ -44,7 +44,7 @@ void Renderer::Initialize(HWND hwnd)
 	// 获取显示适配器
 	for (uint32 index = 0;; ++index)
 	{
-		ComPtr<IDXGIAdapter4> candidate;
+		ms::ComPtr<IDXGIAdapter4> candidate;
 		hr = mFactory->EnumAdapterByGpuPreference(index, DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, IID_PPV_ARGS(&candidate));
 		if (FAILED(hr))
 		{
@@ -120,7 +120,7 @@ void Renderer::Initialize(HWND hwnd)
 	swapChainDesc.Scaling = DXGI_SCALING_NONE;
 	swapChainDesc.Flags = 0;
 	swapChainDesc.AlphaMode = DXGI_ALPHA_MODE_UNSPECIFIED;
-	ComPtr<IDXGISwapChain1> swapChain;
+	ms::ComPtr<IDXGISwapChain1> swapChain;
 	hr = mFactory->CreateSwapChainForHwnd(mQueue.Get(), hwnd, &swapChainDesc, nullptr, nullptr, &swapChain);
 	if (FAILED(hr))
 	{
@@ -227,7 +227,7 @@ void Renderer::Shutdown()
 #ifdef EIDOLON_DEBUG
 	if (mDevice)
 	{
-		ComPtr<ID3D12DebugDevice2> debugDevice;
+		ms::ComPtr<ID3D12DebugDevice2> debugDevice;
 		if (SUCCEEDED(mDevice.As(&debugDevice)))
 		{
 			debugDevice->ReportLiveDeviceObjects(D3D12_RLDO_DETAIL | D3D12_RLDO_IGNORE_INTERNAL);
@@ -281,7 +281,7 @@ void Renderer::BeginFrame(float deltaTime)
 
 	// 找到对应RTV
 	D3D12_CPU_DESCRIPTOR_HANDLE rtv = mRtvHeap->GetCPUDescriptorHandleForHeapStart();
-	rtv.ptr += static_cast<usize>(mRtvDescriptorSize) * mFrameIndex;
+	rtv.ptr += static_cast<intn>(mRtvDescriptorSize) * mFrameIndex;
 
 	// 清屏颜色
 	const float r = 0.8f + 0.5f * sin(mElapsedSecond * 1.0f);

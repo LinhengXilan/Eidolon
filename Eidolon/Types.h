@@ -1,8 +1,8 @@
 /**
  * @file Types.h
  * @author LinhengXilan
- * @version 0.0.0.5
- * @date 2026-11-9
+ * @version 0.0.0.9
+ * @date 2026-11-30
  */
 
 #ifndef TYPES_H
@@ -17,6 +17,7 @@ using int8 = int8_t;
 using int16 = int16_t;
 using int32 = int32_t;
 using int64 = int64_t;
-using usize = uint64;
+using uintn = uint64;
+using intn = int64;
 
 #endif

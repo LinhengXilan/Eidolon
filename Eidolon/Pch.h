@@ -1,8 +1,8 @@
 /**
  * @file Pch.h
  * @author LinhengXilan
- * @version 0.0.0.6
- * @date 2026-11-11
+ * @version 0.0.0.9
+ * @date 2026-11-30
  */
 
 #ifndef PCH_H
@@ -23,7 +23,6 @@
 #define NOCTLMGR
 #define NODRAWTEXT
 #define NOKERNEL
-#define NONLS
 #define NOMEMMGR
 #define NOMETAFILE
 #define NOMINMAX
